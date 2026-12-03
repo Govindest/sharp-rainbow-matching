@@ -1,0 +1,746 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.12in]{geometry}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\card}{card}
+\newcommand{\strip}[1]{H_{#1}}
+
+\title{Sharp asymmetric rainbow matching thresholds\\
+for three families in three parts}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For \(n\ge s\), let \(c(n,s,k)\) be the least nonnegative integer \(c\) such
+that any \(s\) families in \([n]^k\), of respective sizes strictly greater
+than \(c,c+n^{k-1},\ldots,c+(s-1)n^{k-1}\), have a rainbow matching.
+This offset was asked for by Kupavskii and Popova and by Saengrungkongka.
+We determine it for three families in three parts: the values at
+\(n=3,4,5\) are \(6,8,12\), respectively, and the value for \(n\ge6\) is
+\(3n-2\). A structural proof handles the infinite range and determines
+the sharp leading coefficient for three families in every fixed
+dimension \(k\ge3\). A finite exact certificate proves the three small
+cases and independently checks the infinite range. Explicit extremal
+families give the lower bounds. For fixed \(s,k\), the trace reduction
+also gives an effective eventual polynomial, and a balanced version
+of a known obstruction improves the leading lower coefficient when
+both parameters are at least three.
+\end{abstract}
+
+\section{The minimum offset}
+
+Write \([n]=\{1,\ldots,n\}\). Two elements of \([n]^k\) are disjoint if
+they differ in every coordinate. A rainbow matching for an ordered
+collection \((\mathcal F_0,\ldots,\mathcal F_{s-1})\) is a choice of
+pairwise disjoint elements \(x_i\in\mathcal F_i\). A collection with no
+rainbow matching is called cross-dependent. Define \(c(n,s,k)\) as in
+the abstract, using the strict size inequalities
+\[
+  |\mathcal F_i|>c+i\,n^{k-1}
+  \qquad(0\le i<s).
+\]
+This is the arithmetic-progression problem of Kupavskii and Popova
+\cite[Problem 24]{kp}, restated by Saengrungkongka
+\cite[Open Question 1.3]{saeng}. The strict convention follows the
+definitions in both articles. The corresponding cutoff with inequalities
+\(|\mathcal F_i|\ge c+i n^{k-1}\) is one larger. At feasible exact sizes,
+the cutoff is the same as for these weak inequalities, since a family
+can be trimmed to the specified cardinality.
+
+\begin{theorem}\label{thm:main}
+For every \(n\ge3\),
+\[
+  c(n,3,3)=
+  \begin{cases}
+    6,& n=3,\\
+    8,& n=4,\\
+    12,& n=5,\\
+    3n-2,& n\ge6.
+  \end{cases}
+\]
+\end{theorem}
+
+For fixed \(s=k=3\), earlier results already give the correct order of
+growth, namely \(\Theta(n)\); see the discussion and Table 1 in
+\cite{saeng}. For example, the bound of Kupavskii and Popova
+\cite[Theorem 10]{kp}, specialized at \(s=k=3\), gives the sufficient
+offset \(16n+2^{15}\cdot27\log_2^3 9\) once \(n>2^5\cdot3\log_2 9\),
+with rounding to an integer as needed. Their two-hit/one-hit example
+\cite[Claims 7--8]{kp} gives offset at least \(2n\) for \(n\ge5\).
+Theorem~\ref{thm:main} identifies the exact cutoff, including the leading
+constant and the exceptional small values.
+
+\section{Compression and weighted traces}
+
+The following reduction uses the shifting method in
+\cite[Section 3]{saeng}. We give a direct rank argument for the passage
+from shifted families to traces.
+
+\begin{lemma}\label{lem:compression}
+For any cross-dependent collection in \([n]^k\), there is a cross-dependent
+collection of the same respective sizes whose families are downsets
+in the coordinatewise partial order.
+\end{lemma}
+\begin{proof}
+Fix a coordinate \(j\) and levels \(a<b\). In each family, replace an
+element at level \(b\) in coordinate \(j\) by its copy at level \(a\) if
+that copy is absent from the family. Every move preserves size. If a
+rainbow matching appears after the simultaneous shift, at most one of
+its elements is new, since all new elements use level \(a\). If one is
+new, restore its original level \(b\). When another chosen element uses
+level \(b\), its lower copy was already in its own family, since the
+shift left that element in place. Replacing it by the lower copy
+recovers a rainbow matching in the original collection. The same
+conclusion holds immediately when no chosen element is new.
+
+Perform a shift whenever it changes any family. The sum of all
+coordinate values over all families strictly decreases at each such
+step. At termination, closure under lowering any single coordinate
+implies that every family is a downset.
+\end{proof}
+
+Let \(n\ge s\) and define the map
+\[
+  \pi:[n]^k\to[s]^k,\qquad
+  \pi(x)_j=\min(x_j,s).
+\]
+If a collection of downsets in \([n]^k\) contains a rainbow matching,
+replace each coordinate of its \(s\) chosen elements by its rank in
+that coordinate. Each coordinate weakly decreases, the chosen elements
+remain in their families, and the ranks still differ across the
+matching. Thus any rainbow matching has one using only the traces on
+\([s]^k\). Conversely a matching in the traces is a matching in the
+ambient families.
+
+If \(D_i\subseteq [s]^k\) is a trace ideal, then \(\pi^{-1}(D_i)\) is a
+downset, has trace \(D_i\), and contains every downset having that
+trace. It is therefore the largest such extension. For
+\(z(x)=|\{j:x_j=s\}|\), the fiber above \(x\in[s]^k\) has size
+\((n-s+1)^{z(x)}\). It follows that
+\begin{equation}\label{eq:weighted}
+  W_n(D_i):=|\pi^{-1}(D_i)|=
+       \sum_{x\in D_i}(n-s+1)^{z(x)}.
+\end{equation}
+
+\begin{proposition}\label{prop:trace}
+For \(n\ge s\ge2\) and \(k\ge2\), the strict offset is
+\begin{equation}\label{eq:maxmin}
+ c(n,s,k)=
+ \max_{(D_0,\ldots,D_{s-1})}
+     \min_{0\le i<s}\bigl(W_n(D_i)-i n^{k-1}\bigr),
+\end{equation}
+where the maximum is over ordered cross-dependent trace ideals on
+\([s]^k\).
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{lem:compression}, the sizes of any ambient obstruction
+are dominated by those of the maximal extensions of a cross-dependent
+trace collection. These maximal extensions are themselves
+cross-dependent by the rank argument. Hence the right-hand side is the
+largest adjusted minimum of an ambient obstruction. It is
+nonnegative, as seen by taking every family to be the first \(s-1\)
+layers of one coordinate. If its value is \(M\), an obstruction meets
+all weak bounds \(M+i n^{k-1}\) and none meets all weak bounds
+\(M+1+i n^{k-1}\). This gives exactly the strict cutoff \(M\).
+\end{proof}
+
+\section{The upper certificate for three families}
+
+For trace ideals \(A,B\subseteq[3]^3\), define \(C(A,B)\) as the set of
+points that cannot complete a disjoint pair from \(A,B\) to a rainbow
+matching. A disjoint pair \(a,b\) can only be completed by the tuple
+with coordinates \(6-a_j-b_j\). The set of all such completions is an
+upset. Indeed, to raise a coordinate of a completion to a larger value,
+swap that coordinate with the element of \(a,b\) using the larger
+value. The swapped element of \(a,b\) stays in its ideal by closure under
+lowering. Repeating this in the coordinates proves the claim. Hence
+\(C(A,B)\) is an ideal, and it contains every third trace compatible
+with the fixed pair.
+
+It follows that it suffices to examine each unordered pair (allowing
+equal ideals), both assignments of its members to roles 0 and 1, and
+its maximal completion in role 2. For the three finite values
+\(n=3,4,5\) we use a convenient equivalent check. For each enumerated
+triple sort its weights as \(u\le v\le w\), and compute
+\(\min(u,v-n^2,w-2n^2)\). All permutations of the families are still
+cross-dependent. For any three given weights, their increasing order
+maximizes the adjusted minimum: an inversion between two roles can be
+swapped without losing an offset already achieved. Thus this
+computation covers all three finite cases.
+
+For the uniform range put \(t=n-5\). Let \(d_j\) count the points of a
+trace ideal with \(j\) coordinates at level 3. The coefficient vector of
+its weight, from degree 0 to degree 3 in \(t\), is
+\begin{equation}\label{eq:coefficients}
+ \left(d_0+3d_1+9d_2+27d_3,\quad d_1+6d_2+27d_3,\quad
+             d_2+9d_3,\quad d_3\right).
+\end{equation}
+The cutoff \(3n-2+r n^2\) in role \(r\in\{0,1,2\}\) has coefficient
+vector \((13+25r,\,3+10r,\,r,\,0)\). If the weight vector is at most
+this vector coordinatewise, that family's size does not exceed the
+cutoff for any \(t\ge0\). The finite check certifies that each ordered
+tuple of the form \((A,B,C(A,B))\) passes this test in some role.
+In particular the strict offset is at most \(3n-2\) uniformly for
+\(n\ge6\).
+
+\subsection{Reproduction of the finite check}
+
+The independent checker enumerates points in lexicographic order and
+builds an ideal by deciding the membership of each point. A point may
+be included exactly when all its immediate predecessors were included.
+The resulting 980 subsets are therefore precisely the trace ideals.
+Every trace perfect matching has one element at each first-coordinate
+level. Recording the second and third coordinates in that order gives
+two permutations of \([3]\); assigning the three elements to the three
+roles gives a third permutation. The checker uses all \(6^3=216\)
+assignments to construct the excluded completion sets.
+
+For each pair of ideals it constructs \(C(A,B)\), checks that the
+completion occurs in the enumerated ideals, and carries out the
+arithmetic just described. The independent implementation checks every
+unordered pair, and both orientations for the uniform comparison; it
+does not depend on a pruning rule tied to ordering the completion
+mask. The outcome is as follows.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Check & Result\\
+\midrule
+Trace ideals & \(980\)\\
+Labelled trace rainbow matchings & \(216\)\\
+Unordered pairs including equal pairs & \(480{,}690\)\\
+Maximal adjusted minima at \(n=3,4,5\) & \(6,\;8,\;12\)\\
+Oriented pairs failing the polynomial certificate & \(0\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The retained replay and the independently constructed trace
+enumerations use exact integer arithmetic. These finite comparisons
+are part of the computer-assisted proof. The accompanying proof status
+record gives a Lean 4.33.1 verification of the entire sharp threshold
+theorem, with only the standard axioms \texttt{propext},
+\texttt{Classical.choice}, and \texttt{Quot.sound}. The finite checks
+use a kernel-verified enumeration of trace ideals and ordinary
+decision reduction on the resulting covering and matching tables.
+
+\section{Sharp families}
+
+For \(n=3,4\), use the respective families on coordinates \((x,y,z)\)
+defined by
+\[
+ x=1,\ y\le2;\qquad
+ x=1\ \text{or}\ (x=2,\ y\le2);\qquad
+ x\le2\ \text{or}\ y\le2.
+\]
+A disjoint pair from the first two families uses the two values \(1,2\)
+in both the first and the second coordinates, making a completion
+from the third family impossible. Their sizes are \(2n,n^2+2n,4n^2-4n\).
+The adjusted minimum is \(2n\) for \(n=3,4\).
+
+At \(n=5\), use
+\[
+\begin{aligned}
+\mathcal F_0:\;&(x=z=1)\ \text{or}\ (x\le2,\ y=1),\\
+\mathcal F_1:\;&(x=1)\ \text{or}\ (x=2,\ (y=1\ \text{or}\ z=1))\
+                  \text{or}\ (x\ge3,\ y=z=1),\\
+\mathcal F_2:\;&(x\le2)\ \text{or}\ (y=1).
+\end{aligned}
+\]
+If the element of \(\mathcal F_1\) uses \(x\ge3\), it has \(y=z=1\)
+and meets every element of \(\mathcal F_0\). Otherwise the elements of
+\(\mathcal F_0,\mathcal F_1\) use first coordinates from \(\{1,2\}\),
+so the third element must use \(x\ge3\), and consequently \(y=1\).
+The first element must then have \(x=z=1\), forcing the second to have
+\(x=2\). Its second or third coordinate is 1, precluding a matching.
+Direct union counts give sizes \(14,37,65\), with adjusted minimum 12.
+
+For \(n\ge6\), take \(\mathcal F_0\) to be the tuples with at least two
+entries 1, and take each other family to be the tuples with at least
+one entry 1. This distributes the distinguished vertices of the
+two-hit/one-hit construction in \cite[Claim 7]{kp} across all three
+parts. A rainbow would need at least four distinct distinguished
+vertices, and only three are available. The sizes are \(3n-2\) and,
+twice, \(3n^2-3n+1\). The last adjusted size exceeds \(3n-2\) because
+\(n^2-6n+3=(n-6)^2+6(n-6)+3>0\). This gives adjusted minimum \(3n-2\).
+The upper certificate and these examples prove Theorem~\ref{thm:main}.
+
+\section{A structural proof for three families}
+
+We give an independent proof for \(n\ge6\) that extends to the sharp
+leading coefficient in higher dimension.
+
+\begin{theorem}\label{thm:structural}
+For \(n\ge6\), one has \(c(n,3,3)\le3n-2\). For fixed \(k\ge3\) and
+\(n\ge4\binom{k}{2}\), one has
+\[
+ (3n-2)n^{k-3}
+ \ \le\ c(n,3,k)\
+ \le\ 3n^{k-2}+8\binom{k}{3}n^{k-3}.
+\]
+In particular, the leading coefficient is 3 for all these dimensions.
+\end{theorem}
+
+\subsection{Cells, strips, and entry into the strip regime}
+
+Assume the families \(A,B,C\) are maximal extensions of trace ideals
+on \([3]^k\). Compression and extension justify this assumption when
+seeking an upper bound. A \emph{fixing} is a prescription \(x_j=e\) for
+a coordinate and a level \(e\in\{1,2\}\). A cell fixes some coordinates
+and requires all others to belong to \(\{3,\ldots,n\}\). Its fixing
+set determines the cell. If a cell is in a family, downward closure
+puts the entire box with these fixings in that family. Write
+\(\strip v\) for the strip, or full box with a single fixing \(v\).
+Call a cell with two fixings a pair.
+
+If three boxes from the three families have pairwise disjoint fixing
+sets, they yield a rainbow matching. In each coordinate the prescribed
+values already differ, and there are enough distinct values for the
+unprescribed entries. This rule also applies to a point with all its
+entries prescribed, including entries greater than 2. In particular,
+given boxes from two families with disjoint fixing sets, every point
+of the remaining family must satisfy one of their fixings. Also, two
+distinct strips intersect in at most \(N=n^{k-2}\) points.
+
+Put \(M=3n-2\) for the first claim of Theorem~\ref{thm:structural},
+and consider a separate argument with
+\(M=3n^{k-2}+8\binom{k}{3}n^{k-3}\) for the higher-dimensional bound.
+Suppose the families are cross-dependent with sizes strictly greater
+than \(M,n^{k-1}+M,2n^{k-1}+M\), respectively. In the first argument,
+a nonfull \(C\) with at most one strip has size at most
+\[
+ n^2+8(n-2)+4<2n^2+3n-2.
+\]
+Indeed, remove its strip when present, or any one strip if it has none;
+the remainder has at most eight pairs and four corner cells. If \(B\)
+has no strip, then \(|B|\le12n-16\), which is at most \(n^2+3n-2\)
+for \(n\ge7\). At \(n=6\), the absence of even one pair gives
+\(|B|\le11(n-2)+8= n^2+3n-2\). In the remaining case \(B\) contains
+every pair. For any strip of \(C\), a point of \(A\) outside that strip
+forms a rainbow with it and a pair of \(B\) on the other two
+coordinates, by choosing its two fixed levels to avoid the point
+of \(A\). Since \(C\) has at least two strips, this would constrain
+\(A\) to their intersection, of size at most \(n\). This contradicts
+\(|A|>M\).
+
+For the higher-dimensional bound, a nonfull family without strips has
+size at most \(4\binom{k}{2}n^{k-2}\): its cells all have at least two
+fixings and are covered by the corresponding boxes. A nonfull family
+with just one strip has size at most \(n^{k-1}+4\binom{k}{2}n^{k-2}\)
+by the same estimate outside that strip. If \(n\ge4\binom{k}{2}\),
+the inequalities for \(B,C\) force at least one strip in \(B\) and at
+least two in \(C\). A full family contains every strip.
+
+In both arguments, select a strip \(\strip v\) of \(B\) and a distinct
+strip \(\strip w\) of \(C\). Set \(D=C\setminus(\strip v\cup\strip w)\).
+Then \(|B\setminus\strip v|,|D|>M\), and \(M\ge2N\). In either
+argument, a remainder of size greater than \(M\) after deleting
+at least one strip must contain at least four pairs if it has no
+zero- or one-fixing cells. For \(k=3\), there are at most four
+corners in a remainder, and three pairs plus these corners contribute
+at most \(3(n-2)+4=M\). For the higher-dimensional bound, the cells
+with at least three fixings contribute at most
+\(8\binom{k}{3}n^{k-3}\) by the cover with three-fixing boxes.
+The same count in the higher-dimensional argument shows that \(A\)
+without a strip needs at least four pairs. For \(k=3\) it needs at
+least three, since two pairs plus all corners contribute at most
+\(2(n-2)+8\le M\).
+
+\subsection{The link constraint}
+
+There is no strip in \(A\). Any such strip must be \(\strip v\) or
+\(\strip w\) by the completion rule. The strip \(\strip w\) would
+complete with \(\strip v\) in \(B\) and a point of \(D\). If \(A\)
+contains \(\strip v\), then \(B\setminus\strip v\subseteq\strip w\)
+and \(B\) cannot contain \(\strip w\), since that would again complete
+with a point of \(D\). Thus \(B\setminus\strip v\) has at least four
+pairs of the form \(\{w,s\}\). Each constrains \(D\) to \(\strip s\)
+by the completion rule, and two distinct \(s\) contradict
+\(|D|>N\).
+
+Each pair of \(A\) omitting \(v\) must contain \(w\). A pair \(\{w,p\}\)
+constrains \(D\) to \(\strip p\) by completion with \(\strip v\) in
+\(B\). Hence at most one pair of \(A\) omits \(v\). Let
+\[
+ T=\{t:\{v,t\}\text{ is a pair of }A\},\qquad U=T\setminus\{w\}.
+\]
+The pair count for \(A\) gives \(|U|\ge1\) for \(k=3\) and
+\(|U|\ge2\) in the higher-dimensional argument. Any cell of \(B\)
+omitting \(v,w\) contains \(U\) in its fixing set: if it misses
+some \(t\in U\), that cell completes with \(\{v,t\}\) in \(A\)
+and the strip \(\strip w\) in \(C\).
+
+Suppose \(|U|\ge2\). There is no strip in \(B\) besides \(\strip v\).
+Indeed, a strip different from both \(\strip v,\strip w\) is ruled out
+by the constraint just proved. The strip \(\strip w\) would constrain
+\(D\) to \(\strip t\) for every \(t\in U\) by using the pairs
+\(\{v,t\}\). Thus \(B\setminus\strip v\) has at least four pairs, at
+most one of which omits \(w\) (it would have to equal \(U\)). Put
+\(L=\{s:\{w,s\}\text{ is a pair of }B\text{ omitting }v\}\),
+so \(|L|\ge3\). A fixing set \(Q\) of a cell in \(D\) then satisfies
+\begin{equation}\label{eq:link}
+ U\subseteq Q\cup\{s\}\qquad(s\in L\setminus Q).
+\end{equation}
+Otherwise \(\{v,t\}\) and \(\{w,s\}\) for an omitted \(t\in U\)
+would complete with \(Q\). If \(|Q|\le1\), at least two distinct
+\(s\)'s are available, and intersecting their right-hand sides in
+\eqref{eq:link} would give \(U\subseteq Q\), impossible.
+
+Consequently \(D\) needs at least four pairs. Yet a pair \(Q\) has
+\(|U\setminus Q|\le1\) since some \(s\in L\setminus Q\) exists.
+For \(|U|\ge3\), the only possibilities are the three pairs in
+a three-element \(U\). For \(|U|=2\), either \(Q=U\), or it misses
+just one \(u\in U\). In the latter case \(L\setminus Q\subseteq\{u\}\),
+forcing \(|L|=3\) and \(Q=L\setminus\{u\}\). There are again at most
+three possible pairs, a contradiction.
+
+\subsection{\texorpdfstring{The last case for \(k=3\)}{The last case in three parts}}
+
+It remains to consider the first argument when \(U=\{u\}\). The three
+pairs of \(A\) are exactly \(\{v,w\},\{v,u\},\{w,p\}\), with
+\(D\subseteq\strip p\). Every point of \(A\) hits \(v\) or \(w\).
+An \(A\)-point outside \(\strip v\) must also hit \(p\): it must meet
+every point of \(D\) by the completion rule with \(\strip v\) in \(B\);
+if it misses \(p\) it meets at most \(2n\) points of \(\strip p\), via
+its other two coordinates. That is fewer than \(|D|\).
+
+If \(p\ne u\), then \(B\) has no other strip. The strip \(\strip w\)
+would force \(D\) into \(\strip u\) using \(\{v,u\}\) in \(A\);
+any strip outside \(v,w\) would have to be \(\strip u\), which has
+the same consequence using \(\{v,w\}\) in \(A\). A \(B\)-pair
+omitting \(v,w\) contains \(u\), and its other fixing must be \(p\):
+using \(\{v,w\}\) in \(A\) otherwise bounds \(D\) by the union of
+two intersections with \(\strip p\), of size at most \(2n\).
+A \(B\)-pair \(\{w,s\}\) omitting \(v\) must have \(s=u\) or \(s=p\).
+Otherwise \(\{v,u\}\) in \(A\) gives the same bound. Thus
+\(B\setminus\strip v\) has at most three pairs, contradicting its
+four-pair requirement.
+
+If \(p=u\), the three pairs of \(A\) form a triangle on three different
+coordinates. Their specified levels are all 1, since lowering a
+level-2 fixing would give a fourth pair. The three pair boxes are
+lines of total union size \(3n-2\). An additional point in \(A\)
+must hit \(v\) while omitting \(w,u\), since any \(A\)-point
+omitting \(v\) hits both \(w,u\). This point cannot lie in a pair
+cell or strip cell outside those three pairs, so it is the corner
+\(\{v,w',u'\}\), where \(w',u'\) designate level 2 on the respective
+coordinates. The strip \(\strip w\) in \(B\) would constrain \(D\)
+to \(\strip{w'}\) using this corner, impossible since
+\(D\subseteq\strip u\) and \(|D|>n\). Any \(B\)-point omitting \(v,w\)
+hits \(u\) as already proved, and it must hit \(w'\) or \(u'\) by
+completion with the corner and \(\strip w\) in \(C\). It therefore
+hits \(w'\). So \(B\setminus(\strip v\cup\strip w)\) has at most one
+pair and no strip cell, and \(B\setminus\strip v\) needs at least three
+pairs \(\{w,s\}\). For \(s\notin\{u,u'\}\) a pair \(\{w,s\}\)
+omitting \(v\) is disjoint from the corner's fixings. The completion
+rule forces \(D\) to hit \(w'\) or \(s\), giving at most \(2n\) points
+since \(D\subseteq\strip u\). This leaves only two candidates for
+\(s\), the final contradiction.
+
+This finishes both upper bounds. For the higher-dimensional lower
+bound, lift the large-\(n\) three-part construction by giving each
+family every possible value in the other coordinates. The first
+three coordinates still prevent a rainbow matching, and all sizes
+are multiplied by \(n^{k-3}\). This proves
+Theorem~\ref{thm:structural}.
+
+\section{Consequences for other parameters}
+
+\begin{theorem}\label{thm:eventual}
+For fixed \(s,k\ge2\), the function \(c(n,s,k)\) agrees with an
+integer-coefficient polynomial of degree \(k-2\) whenever
+\(n\ge 4s^k+s\).
+\end{theorem}
+\begin{proof}
+Put \(t=n-s+1\). Each adjusted polynomial from \eqref{eq:maxmin} is
+\[
+ P_{D,i}(t)=\sum_{x\in D_i}t^{z(x)}-i(t+s-1)^{k-1}.
+\]
+Its sum of absolute coefficients is at most \(s^k+(s-1)s^{k-1}\le
+2s^k\), so any pairwise difference has sum of absolute coefficients
+at most \(4s^k\). A nonzero difference of degree \(j\ge1\) has an
+integer leading coefficient of absolute value at least 1. For
+\(t>4s^k\) its leading term exceeds the sum of the absolute values of all
+lower terms, which is at most \(4s^k t^{j-1}\). Constant differences
+have fixed sign. The order of all candidate polynomials is therefore
+fixed for \(t>4s^k\), and their finite max--min is one polynomial
+from then on. The upper estimate in \cite[Theorem 10]{kp} and the
+lower construction in Proposition~\ref{prop:balanced} give growth of
+order \(n^{k-2}\) for fixed \(s,k\).
+\end{proof}
+
+\begin{proposition}\label{prop:balanced}
+Let \(d_1,\ldots,d_k\ge0\) be integers summing to \(s\), and let \(e_j(d)\)
+be their \(j\)th elementary symmetric polynomial. For
+\(n\ge\max\{s,2e_2(d)\}\),
+\[
+ c(n,s,k)\ \ge\ \sum_{j=2}^k (-1)^j (j-1)e_j(d)\,n^{k-j}.
+\]
+The largest leading coefficient of this bound is obtained by taking
+the \(d_j\) as equal as possible.
+\end{proposition}
+\begin{proof}
+Distinguish \(d_j\) vertices in part \(j\). The first family contains
+every tuple meeting at least two distinguished vertices and each
+other family contains every tuple meeting at least one. Their
+cross-dependence follows because a rainbow would use at least
+\(s+1\) distinguished vertices. Let \(E=e_2(d)\). The first family has
+size at most \(E n^{k-2}\) by a union bound on pairs. The second
+Bonferroni inequality gives size at least
+\(s n^{k-1}-E n^{k-2}\) for every other family. After subtracting the
+largest role offset \((s-1)n^{k-1}\), these sizes are still at least
+\(E n^{k-2}\) for \(n\ge2E\). Thus the first family determines the
+adjusted minimum. Its exact size is the displayed polynomial: a tuple
+meeting \(r\) distinguished vertices contributes
+\(\sum_{j=2}^r(-1)^j(j-1)\binom rj\), which is 1 for \(r\ge2\) and 0
+otherwise. Finally \(E=(s^2-\sum_j d_j^2)/2\), maximized when the
+coordinates are balanced.
+\end{proof}
+
+When \(s,k\ge3\), the balanced leading coefficient strictly exceeds
+\(\lfloor s^2/4\rfloor\), the leading coefficient obtained by placing
+the distinguished vertices in two parts. Indeed, start with a balanced
+two-part allocation and move one vertex from a part containing at
+least two to an empty part. This strictly decreases the sum of squares.
+For four families in three parts, \((2,1,1)\) gives the lower bound
+\(5n-4\) for \(n\ge10\). For three families in four parts,
+\((1,1,1,0)\) gives \(3n^2-2n\) for \(n\ge6\), either by multiplication
+of the three-part example by a free coordinate or by direct counting.
+For arbitrary \(s\) with three parts, balancing gives
+\(e_2(d)n-2d_1d_2d_3\) for sufficiently large \(n\).
+The trace reduction and eventual polynomial apply in all these cases.
+The exact higher-parameter upper bounds are open here.
+
+\subsection{A configuration formula for the leading coefficient}
+
+The next reduction uses the same size-two scale as the spread argument
+of Kupavskii and Popova \cite[Theorem 10 and Lemma 11]{kp}, and obtains
+an exact expression using saturated traces. Let
+\(V=[k]\times[s-1]\), with parts indexed by the first coordinate.
+For each role \(i=0,\ldots,s-1\), choose a collection
+\(\mathcal P_i\) of fixing sets \(P\subseteq V\) of size at most two,
+each using at most one vertex from each part. The empty fixing set
+stands for the full box. A configuration is \emph{admissible} if one
+cannot choose pairwise disjoint fixing sets, one from each role.
+This is equivalent, for \(n\ge s\), to cross-dependence of the box
+unions: disjoint fixings can be completed coordinate by coordinate,
+as in the proof of Theorem~\ref{thm:structural}.
+
+Ignore roles containing an empty fixing set when defining the
+following counts. Let \(L_i\) be the vertices occurring as singleton
+fixings. Let \(Q_i\) be the two-element fixings that avoid \(L_i\),
+and let \(e_i\) be the number of pairs in \(L_i\) whose vertices belong
+to distinct parts. Retain admissible configurations with
+\(|L_i|\ge i\) in every role whose fixing list does not contain the
+empty set. A role is \emph{tight} if it satisfies \(|L_i|=i\) and its
+list does not contain the empty set.
+
+\begin{theorem}\label{thm:rank-two}
+For fixed \(s,k\ge2\), the coefficient of \(n^{k-2}\) in the eventual
+polynomial for \(c(n,s,k)\) is
+\[
+  \max_{\text{retained configurations}}\,
+    \min_{\text{tight }i}\bigl(|Q_i|-e_i\bigr).
+\]
+\end{theorem}
+\begin{proof}
+In each role without an empty fixing set its box union has size
+\[
+ |L_i|n^{k-1}+(|Q_i|-e_i)n^{k-2}+O_{s,k}(n^{k-3}).
+\]
+Here each compatible pair of distinct strips contributes one
+intersection of size \(n^{k-2}\); intersections involving a remaining
+pair box and a strip or a distinct pair box have at least three
+fixings or are empty. For \(k=2\) the error is zero. The existence of a
+tight role follows from the published \(O_{s,k}(n^{k-2})\) bound:
+if every adjusted size had a positive term of higher degree, it would
+contradict that bound. There is at least one retained configuration,
+using the same \(s-1\) mutually exclusive strips in each role.
+Every retained configuration gives the claimed lower bound on the
+leading coefficient by the expansion.
+
+For the upper bound take any cross-dependent system of saturated trace
+ideals as in Proposition~\ref{prop:trace}. A saturated family is the
+union of boxes read from its trace by prescribing just coordinates
+with levels strictly below \(s\). Discarding boxes with at least three
+fixings loses at most \(s^k n^{k-3}\) points per family, and preserves
+cross-dependence. For \(k=2\) there are no boxes to discard. For large
+\(n\), a configuration with \(|L_i|<i\) in some non-full role
+cannot maximize the adjusted minimum, since that role contributes
+a negative term of order \(n^{k-1}\) whereas \(c(n,s,k)\ge0\).
+In all other cases the degree-\((k-2)\) coefficient is the tight-role
+minimum displayed above. The error is uniform over the finitely
+many configurations for fixed \(s,k\), so this also bounds the
+leading coefficient from above.
+\end{proof}
+
+In three parts this reduction leaves lists of single vertices and
+bipartite links between the three parts. A two-element fixing joining
+different parts contributes to a link. The discarded all-fixed boxes
+can still affect the constant term. For \((s,k)=(3,4)\),
+Theorem~\ref{thm:structural} already gives coefficient \(3\).
+
+\subsection{The leading coefficient for four families in three parts}
+
+\begin{theorem}\label{thm:four-three}
+There is an integer \(B\ge-3\) such that \(c(n,4,3)=5n+B\) for all
+sufficiently large \(n\).
+\end{theorem}
+\begin{proof}
+For the stronger lower bound, distinguish levels \(1,2\) in part \(V\)
+and level \(1\) in each of \(U,W\). Write \(S\) for these four vertices.
+The first color takes the two-hit family on \(S\) and the extra tuple
+\((1,2,2)\) in coordinate order \(V,U,W\). The second color takes the
+\(V=1\) strip, and off that strip takes tuples hitting \(S\) twice or
+hitting \(S\) once and hitting level \(2\) in \(U\) or \(W\).
+The last two colors are the one-hit family. A disjoint first and
+second choice consumes at least three vertices of \(S\): for the
+extra tuple, the second choice must avoid the strip and the two
+additional level-2 vertices. This leaves too few vertices for
+both remaining choices. The adjusted sizes in the first, second,
+and last roles are \(5n-3,7n-10,n^2-5n+2\), respectively.
+They give \(c(n,4,3)\ge5n-3\) when \(n\ge10\).
+To bound the coefficient from above, suppose an extremal system of
+saturated traces gives coefficient at least six. Its projection to
+fixings of size at most two is admissible, and every tight color \(i\)
+has at least \(6+e_i\) pair options avoiding its singleton fixings.
+In each part its singleton list is an initial segment of the three
+levels. For a pair of parts, the residual pair options avoiding these
+singletons form a lower ideal in the remaining rectangle, by downward
+closure.
+
+A full or slack color \(i\) can keep only \(i+1\) singleton options,
+still forming initial segments. If color zero has any singleton
+option, restrict it further to six pair boxes: fix a lowest-level
+singleton in one part and one of the three vertices in either of the
+other parts. The pair boxes lie inside that singleton box and form
+lower ideals in the residual rectangles after omitting its singleton
+list. If color zero already has no singleton, keep exactly six of its
+pair options. In every other tight color, keep exactly \(6+e_i\)
+pairs. To obtain either required pair count, remove maximal elements
+from the disjoint union of the three residual rectangle orders. Each
+restriction preserves admissibility.
+
+The remaining normalized systems form an exact finite certificate.
+Enumerate all three-part singleton profiles with total \(i\) or
+\(i+1\) in role \(i\ge1\), together with all residual ideals of the required
+pair sizes. A direct disjoint-choice search checks whether the fixing
+sets of a system admit a rainbow. When a partial system already admits
+one, adding more pairs leaves it present. The supplied optimized
+checker, which identifies profiles up to a common permutation of the
+parts, checks 552 profiles and 143 first-color pair ideals. An
+independent checker uses all 3,168 labelled profiles, enumerates pair
+ideals by predecessor constraints and tests 13,450,623 complete
+assignments without the optimized Hall pruning. Both give zero
+admissible systems with coefficient at least six. Theorem~\ref{thm:rank-two}
+therefore gives leading coefficient five, and
+Theorem~\ref{thm:eventual} gives the claimed eventual form.
+\end{proof}
+
+The constant \(B\) and the complete finite-size formula remain open
+in this argument.
+
+\subsection{A stronger lower bound in four or more parts}
+
+For \(n\ge6\) and \(k\ge4\),
+\[
+c(n,3,k)\ge (3n^2-n-1)n^{k-4}.
+\]
+Use four coordinates with level-one vertices \(v,u,w,q\), and let
+\(w'\) be the level-two vertex in the coordinate of \(w\). In the
+first family take all tuples hitting at least two of \(v,u,w\),
+together with the box containing \(v,w',q\). The second family
+consists of the strip through \(v\) and the boxes containing the
+pairs \(uw,uw',uq,wq\). The third is the union of the \(v,u,w\)
+strips. If a tuple from the first family hits two of \(v,u,w\), any
+disjoint tuple from the second uses the remaining one. If a tuple
+from the first instead uses the added box, a disjoint tuple from the
+second must use the pair \(uw\). In either case the third family
+has no disjoint completion.
+
+In units of \(n^{k-4}\), the three adjusted sizes are
+\[
+ 3n^2-n-1,\qquad 4n^2-7n+3,\qquad n^3-3n^2+n.
+\]
+The first count adds \(n-1\) tuples avoiding \(u\) to the original
+two-hit count \(3n^2-2n\). For the second, the \(v\)-strip cancels
+its role offset and off that strip the pair boxes give
+\((n-1)(4n-3)\) tuples. The third count follows by subtracting the
+tuples missing all of \(v,u,w\) and then its role offset. The first
+adjusted size is the smallest for \(n\ge6\). Thus equality with the
+product lift \((3n-2)n^{k-3}\) is false in every \(k\ge4\), with
+the lower bound exceeding it by \((n-1)n^{k-4}\).
+
+\section{Scope of related results}
+
+The uniform rainbow matching condition uses the same threshold
+\((s-1)n^{k-1}\) in each role. In particular, it is known in two and
+three parts from Aharoni and Howard \cite{ah}, and for sufficiently
+large \(s\) from Kiselev and Kupavskii \cite{kk}. Their conclusions give
+a different threshold vector from the arithmetic progression here.
+The separate truncated problem \cite[Problem 25]{kp} caps the large
+thresholds at \((s-1)n^{k-1}\). The bipartite polynomial criterion in
+\cite[Section 5]{saeng} concerns \(k=2\).
+
+There is also an exact constraint on a two-color residual slice.
+For two families in a balanced grid, having no disjoint pair means
+one is contained in the complement of the open vertex neighborhood
+of the other in the categorical product of complete graphs. The
+vertex-isoperimetric profile in \cite{ad} therefore bounds one
+residual family from the size of the other. Fixing a rainbow
+selection in \(s-2\) roles gives such a condition on both remaining
+roles in a grid of side \(n-s+2\). A general proof via this constraint
+would need to coordinate the slices coming from the different
+selections.
+
+\section*{Verification and attribution}
+
+The three-part threshold answers the stated specialization and is
+supported by explicit proofs and independently implemented exact
+replays. The published shifting and saturation arguments and the
+distinguished-vertex obstruction are credited above. Priority for the
+exact evaluation is provisional. Substantive AI assistance contributed
+to discovery, proof development, computation, source comparison,
+Lean formalization, and manuscript drafting.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{kp}
+A.~Kupavskii and E.~Popova,
+\emph{Satisfying sequences for rainbow partite matchings},
+\href{https://arxiv.org/abs/2502.03105v2}{arXiv:2502.03105v2}.
+
+\bibitem{saeng}
+P.~Saengrungkongka,
+\emph{Improved bounds on rainbow \(k\)-partite matchings},
+European Journal of Combinatorics \textbf{138} (2026), 104432.
+\par\noindent\href{https://doi.org/10.1016/j.ejc.2026.104432}{doi:10.1016/j.ejc.2026.104432}.
+
+\bibitem{ah}
+R.~Aharoni and D.~Howard,
+\emph{A rainbow \(r\)-partite version of the Erd\H{o}s--Ko--Rado theorem},
+\href{https://doi.org/10.1017/S0963548316000353}{doi:10.1017/S0963548316000353}.
+
+\bibitem{kk}
+S.~Kiselev and A.~Kupavskii,
+\emph{Rainbow matchings in \(k\)-partite hypergraphs},
+\href{https://doi.org/10.1112/blms.12423}{doi:10.1112/blms.12423}.
+
+\bibitem{ad}
+N.~Alon and C.~Defant,
+\emph{Isoperimetry, stability, and irredundance in direct products},
+\href{https://doi.org/10.1016/j.disc.2020.111902}{doi:10.1016/j.disc.2020.111902}.
+\end{thebibliography}
+
+\end{document}

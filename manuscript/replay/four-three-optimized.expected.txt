@@ -1,0 +1,5 @@
+singleton profiles: 552
+first-color six-pair ideals: 143
+first-color choices surviving two-pair tests: 172
+recursive pair-family assignments checked: 12023
+obstructions with adjusted leading coefficient at least 6: 0

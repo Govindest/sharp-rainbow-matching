@@ -1,0 +1,6 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": ["SharpRainbowMatching.exact_three_family_three_part"],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+}

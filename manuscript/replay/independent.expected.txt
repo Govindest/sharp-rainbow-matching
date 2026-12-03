@@ -1,0 +1,11 @@
+witness n=3: (6, 15, 24), offsets=(6, 6, 6), rainbows=0
+witness n=4: (8, 24, 48), offsets=(8, 8, 16), rainbows=0
+witness n=5: (14, 37, 65), offsets=(14, 12, 15), rainbows=0
+witness n=6: (16, 91, 91), offsets=(16, 55, 19), rainbows=0
+witness n=7: (19, 127, 127), offsets=(19, 78, 29), rainbows=0
+witness n=8: (22, 169, 169), offsets=(22, 105, 41), rainbows=0
+q checks: (Fraction(1, 4), -2, -2, Fraction(1, 4))
+literal mask-filter caveat (A, C, B, max third of (A,C)): (1, 25018367, 57540351, 58589183)
+ideals=980, trace labelled perfect matchings=216
+all unordered pairs=480690, both pair orders with maximal last role, failures=0, maxima=[6, 8, 12]
+retained=176443, all orders (with multiplicity)=1058658, failures=0, maxima=[6, 8, 12]

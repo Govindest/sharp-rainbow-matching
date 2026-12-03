@@ -1,0 +1,4 @@
+'FlagshipFinite.upper0' depends on axioms: [propext, Quot.sound]
+'FlagshipFinite.upper1' depends on axioms: [propext, Quot.sound]
+'FlagshipFinite.upper2' depends on axioms: [propext, Quot.sound]
+'FlagshipFinite.upper3' depends on axioms: [propext, Quot.sound]

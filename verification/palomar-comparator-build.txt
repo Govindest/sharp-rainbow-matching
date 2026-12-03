@@ -1,0 +1,140 @@
+⚠ [18248/18275] Replayed RainbowMatching
+warning: RainbowMatching.lean:80:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: RainbowMatching.lean:80:20: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: RainbowMatching.lean:86:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: RainbowMatching.lean:86:20: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: RainbowMatching.lean:88:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: RainbowMatching.lean:88:20: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: RainbowMatching.lean:90:9: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: RainbowMatching.lean:90:21: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: RainbowMatching.lean:103:14: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: RainbowMatching.lean:107:14: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: RainbowMatching.lean:117:14: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: RainbowMatching.lean:119:14: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: RainbowMatching.lean:119:14: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: RainbowMatching.lean:268:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: RainbowMatching.lean:309:29: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+info: RainbowMatching.lean:513:0: 'RainbowMatching.simultaneous_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RainbowMatching.lean:514:0: 'RainbowMatching.rainbow_trace_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RainbowMatching.lean:515:0: 'RainbowMatching.strictCutoff_iff_exact_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RainbowMatching.lean:517:0: 'RainbowMatching.exists_downset_compression' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RainbowMatching.lean:518:0: 'RainbowMatching.Compression.spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RainbowMatching.lean:519:0: 'RainbowMatching.card_clamp_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RainbowMatching.lean:520:0: 'RainbowMatching.card_clampExtension' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RainbowMatching.lean:521:0: 'RainbowMatching.ambient_trace_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18250/18275] Replayed RainbowSharpness
+info: RainbowSharpness.lean:227:0: 'RainbowMatching.offset_predecessor_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RainbowSharpness.lean:228:0: 'RainbowMatching.offset_le_of_strictCutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18254/18275] Replayed RainbowMaskBridge
+warning: RainbowMaskBridge.lean:50:52: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+info: RainbowMaskBridge.lean:137:0: 'RainbowMatching.respects_traceMask' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RainbowMaskBridge.lean:138:0: 'RainbowMatching.mem_of_subset_traceMask' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RainbowMaskBridge.lean:139:0: 'RainbowMatching.rainbow_of_legal_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RainbowMaskBridge.lean:140:0: 'RainbowMatching.sum_traceMask' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18256/18275] Replayed MaskWeights
+warning: MaskWeights.lean:29:55: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: MaskWeights.lean:29:55: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: MaskWeights.lean:45:21: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+warning: MaskWeights.lean:126:26: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+ℹ [18258/18275] Replayed RainbowThresholdBridge
+info: RainbowThresholdBridge.lean:87:0: 'RainbowMatching.exact_of_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18260/18275] Replayed MaskEnumeration
+warning: MaskEnumeration.lean:16:52: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: MaskEnumeration.lean:44:4: This simp argument is unused:
+  BitVec.getLsbD_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [selected, insertBit, BitVec.getLsbD_or, BitVec.getLsbD_shiftLeft, hi, decide_true, Bool.true_and]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: MaskEnumeration.lean:73:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: MaskEnumeration.lean:80:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: MaskEnumeration.lean:66:50: Variable name `hk` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hk
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+info: MaskEnumeration.lean:125:0: 'FlagshipFinite.mem_masks' depends on axioms: [propext, Quot.sound]
+info: MaskEnumeration.lean:126:0: 'FlagshipFinite.extend_cover' depends on axioms: [propext, Quot.sound]
+ℹ [18262/18275] Replayed FiniteRecovery
+info: FiniteRecovery.lean:47:0: 'FlagshipFinite.upper0' depends on axioms: [propext, Quot.sound]
+info: FiniteRecovery.lean:82:0: 'FlagshipFinite.upper1' depends on axioms: [propext, Quot.sound]
+info: FiniteRecovery.lean:117:0: 'FlagshipFinite.upper2' depends on axioms: [propext, Quot.sound]
+info: FiniteRecovery.lean:152:0: 'FlagshipFinite.upper3' depends on axioms: [propext, Quot.sound]
+⚠ [18266/18275] Replayed Challenge
+warning: Challenge.lean:11:8: declaration uses `sorry`
+ℹ [18269/18275] Replayed TraceCertificateBounds
+info: TraceCertificateBounds.lean:39:0: 'MathLab.RainbowMatching.extensionSize_le_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18271/18275] Built RainbowExactThreshold (6.2s)
+info: RainbowExactThreshold.lean:25:0: 'RainbowMatching.exact_three_family_three_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18273/18275] Built Solution (2.6s)
+info: Solution.lean:23:0: 'SharpRainbowMatching.exact_three_family_three_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (18275 jobs).

@@ -1,0 +1,6 @@
+labelled singleton profiles: 3168
+first-color six-pair ideals: 143
+profile and first-color combinations tested: 453024
+partial pair assignments tested: 15411855
+complete pair assignments tested without earlier pruning: 13450623
+obstructions with adjusted linear coefficient at least 6: 0

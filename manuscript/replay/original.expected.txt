@@ -1,0 +1,7 @@
+ideals, retained pairs: 980 176443
+small n, maximum obstructed offset: 3 6
+small n, maximum obstructed offset: 4 8
+small n, maximum obstructed offset: 5 12
+ordered comparisons, uncovered: 1058658 0
+root bracket: 1/2 1 endpoint values: 1/4 -2
+root bracket: 5 11/2 endpoint values: -2 1/4

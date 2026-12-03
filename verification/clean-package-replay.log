@@ -1,0 +1,40 @@
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+'RainbowMatching.simultaneous_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowMatching.rainbow_trace_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowMatching.strictCutoff_iff_exact_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowMatching.exists_downset_compression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowMatching.Compression.spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowMatching.card_clamp_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowMatching.card_clampExtension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowMatching.ambient_trace_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowMatching.offset_predecessor_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowMatching.offset_le_of_strictCutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathLab.RainbowMatching.extensionSize_le_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowMatching.respects_traceMask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowMatching.mem_of_subset_traceMask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowMatching.rainbow_of_legal_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowMatching.sum_traceMask' depends on axioms: [propext, Classical.choice, Quot.sound]
+/var/folders/5y/l5qt4gl938xb25w787m0try00000gn/T/tmp.C7qbgaCPGg/MaskEnumeration.lean:40:4: warning: This simp argument is unused:
+  BitVec.getLsbD_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [selected, insertBit, BitVec.getLsbD_or, BitVec.getLsbD_shiftLeft, hi, decide_true, Bool.true_and]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/var/folders/5y/l5qt4gl938xb25w787m0try00000gn/T/tmp.C7qbgaCPGg/MaskEnumeration.lean:62:50: warning: Variable name `hk` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hk
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'FlagshipFinite.mem_masks' depends on axioms: [propext, Quot.sound]
+'FlagshipFinite.extend_cover' depends on axioms: [propext, Quot.sound]
+/var/folders/5y/l5qt4gl938xb25w787m0try00000gn/T/tmp.C7qbgaCPGg/MaskWeights.lean:25:55: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'FlagshipFinite.upper0' depends on axioms: [propext, Quot.sound]
+'FlagshipFinite.upper1' depends on axioms: [propext, Quot.sound]
+'FlagshipFinite.upper2' depends on axioms: [propext, Quot.sound]
+'FlagshipFinite.upper3' depends on axioms: [propext, Quot.sound]
+'RainbowMatching.exact_of_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowMatching.exact_three_family_three_part' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,4 @@
+n=6: sizes=(101, 321, 546), disjoint A-B pairs=5750, rainbows=0
+n=7: sizes=(139, 493, 889), disjoint A-B pairs=13176, rainbows=0
+n=8: sizes=(183, 715, 1352), disjoint A-B pairs=26754, rainbows=0
+four families, n=10: sizes=(47, 160, 352, 352), disjoint A-B pairs=3087, rainbows=0

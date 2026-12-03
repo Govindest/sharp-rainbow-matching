@@ -1,0 +1,68 @@
+version: "v0.4"
+project:
+  name: "The exact three-family, three-part rainbow matching threshold"
+  description: >-
+    For every integer n at least 3, the least nonnegative strict offset c
+    guaranteeing a rainbow matching in three families in [n]^3 of sizes
+    greater than c, c+n^2, and c+2n^2 is 6, 8, and 12 at n=3, 4, and 5,
+    respectively, and 3n-2 for n at least 6.
+  authors: ["Govind Ramanan"]
+  responsible_maintainers: ["Govind Ramanan"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO", "math.LO"]
+  msc2020: ["05D15", "03B35"]
+sources:
+  - title: "Sharp rainbow matching offsets"
+    type: "other"
+    id: "https://github.com/Govindest/sharp-rainbow-matching/releases/tag/v1.0.0"
+    relationship: "formalizes"
+    note: "Companion manuscript of the same project, with two independent exact certificate replays."
+  - title: "Satisfying sequences for rainbow partite matchings"
+    type: "paper"
+    authors: ["Andrey Kupavskii", "Elizaveta Popova"]
+    id: "https://arxiv.org/abs/2502.03105v2"
+    relationship: "background"
+    note: "Problem 24 poses the minimum-offset question. Claims 7 and 8 supply a related obstruction."
+  - title: "Improved Bounds on Rainbow k-partite Matchings"
+    type: "paper"
+    authors: ["Pitchayut Saengrungkongka"]
+    id: "https://doi.org/10.1016/j.ejc.2026.104432"
+    relationship: "background"
+    note: "Open Question 1.3 and Definition 1.1 specify the strict convention. Section 3 supplies the shifting and saturation reductions."
+status:
+  scope: "Exactly three families and three parts, all integer part sizes n at least 3."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["OpenAI Codex", "OpenAI research-controller models"]
+      framework: "MathLab and Codex"
+      tool_setup: "Lean, Mathlib, Python integer arithmetic, independent exact replays, and model cross-checks"
+  notes: >-
+    Govind Ramanan directed MathLab's investigation. OpenAI models made substantive
+    contributions to identifying the question, mathematical proof development,
+    computational certificate generation, independent reconstruction, Lean
+    formalization, verification, literature comparison, and drafting. The
+    formalization credit is responsibility for the Lean work, separate from a
+    scholarly authorship or mathematical priority claim.
+fidelity:
+  divergences: >-
+    The statement uses the strict size convention in the published article body
+    and checks the complete s=k=3 specialization. Under exact sizes the least
+    feasible offsets are one larger. The compared declaration does not assert
+    the asymptotic extensions or resolve the unrestricted question.
+review:
+  status: "Local mathematical and kernel verification with independent exact computational replays"
+  reviewers: []
+  notes: "Independent expert feedback and mathematical priority are pending. Palomar mechanical verification and editorial review are separate."
+alignment:
+  namespace: "SharpRainbowMatching"
+  statements:
+    - source: "Kupavskii–Popova Problem 24 and Saengrungkongka Open Question 1.3, s=k=3"
+      lean: "SharpRainbowMatching.exact_three_family_three_part"
+      module: "Solution"
+      status: "proved"
+      note: "Least strict integer offset for every n at least 3, with exactly the documented threshold."
