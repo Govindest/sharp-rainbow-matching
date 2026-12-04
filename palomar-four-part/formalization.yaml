@@ -23,8 +23,8 @@ sources:
     authors: ["Pitchayut Saengrungkongka"]
     type: "paper"
     id: "https://doi.org/10.1016/j.ejc.2026.104432"
-    relationship: "background"
-    note: "Open Question 1.3 uses strict thresholds; the paper supplies shifting and saturation reductions."
+    relationship: "adapts"
+    note: "Open Question 1.3 uses strict thresholds. This proof adapts the paper’s shifting and saturation reductions to exact offsets in the displayed ranges, using weighted certificates and sharp witnesses."
 status:
   scope: "Three families and four equal parts at n=3 and all n ≥ 38."
   sorry_count: 0
