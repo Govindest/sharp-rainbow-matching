@@ -1,0 +1,64 @@
+version: "v0.4"
+project:
+  name: "Sharp rainbow matching offsets for three families in four parts"
+  description: >-
+    We determine the least nonnegative strict offset for three families of edges
+    in four equal parts, at part size 3 and at every part size n at least 38.
+    It is 18 at size 3 and 3n^2-n-1 for n at least 38. The latter range uses
+    weighted traces, finite exclusion at 38, stabilization, and sharp examples.
+  authors: ["Govind Ramanan"]
+  responsible_maintainers: ["Govind Ramanan"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO", "math.LO"]
+  msc2020: ["05D15", "03B35"]
+sources:
+  - title: "Satisfying sequences for rainbow partite matchings"
+    authors: ["Andrey Kupavskii", "Elizaveta Popova"]
+    type: "paper"
+    id: "https://arxiv.org/abs/2502.03105v2"
+    relationship: "background"
+    note: "Problem 24 asks for the untruncated minimum offset."
+  - title: "Improved bounds on rainbow k-partite matchings"
+    authors: ["Pitchayut Saengrungkongka"]
+    type: "paper"
+    id: "https://doi.org/10.1016/j.ejc.2026.104432"
+    relationship: "background"
+    note: "Open Question 1.3 uses strict thresholds; the paper supplies shifting and saturation reductions."
+status:
+  scope: "Three families and four equal parts at n=3 and all n ≥ 38."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["OpenAI Codex", "OpenAI research-controller models"]
+      framework: "MathLab and Codex"
+      tool_setup: "Lean, Mathlib, Python exact arithmetic and certificate replays"
+  notes: >-
+    Govind Ramanan directed the investigation. OpenAI models contributed
+    substantively to mathematical proof development, computational certificate
+    design and execution, reconstruction, Lean formalization and verification,
+    literature comparison, and drafting. Formalization credit concerns human
+    responsibility for this Lean artifact and conveys no scholarly byline.
+fidelity:
+  divergences: >-
+    The declarations solve the stated part-size ranges only. The intermediate
+    part sizes 4–37 and the unrestricted number of families or parts are outside
+    scope. The three-family, three-part result is separately registered.
+review:
+  status: "Local kernel and axiom checks at the pinned Mathlib revision"
+  reviewers: []
+  notes: "Mathematical priority and independent human peer review remain open."
+alignment:
+  namespace: "SharpRainbowMatching"
+  statements:
+    - source: "Kupavskii–Popova Problem 24 and Saengrungkongka Open Question 1.3, s=3, k=4, n=3"
+      lean: "SharpRainbowMatching.exact_four_part_at_three"
+      module: "Solution"
+      status: "proved"
+    - source: "Kupavskii–Popova Problem 24 and Saengrungkongka Open Question 1.3, s=3, k=4, n≥38"
+      lean: "SharpRainbowMatching.exact_four_part_from_thirty_eight"
+      module: "Solution"
+      status: "proved"

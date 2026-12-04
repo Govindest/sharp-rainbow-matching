@@ -1,0 +1,9 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SharpRainbowMatching.exact_four_part_at_three",
+    "SharpRainbowMatching.exact_four_part_from_thirty_eight"
+  ],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+}
